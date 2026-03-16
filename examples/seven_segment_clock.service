@@ -1,0 +1,19 @@
+[Unit]
+Description=seven segment clock
+After=network.target
+
+[Service]
+# Adjust the path to seven_segment_clock.py to where you placed the script.
+# string_to_seven_segment_display.py must be in the same directory as the script,
+# or installed as a package so Python can find it.
+ExecStart=/usr/bin/python3 /opt/segment/seven_segment_clock.py
+
+# User to run the service as. 'pi' is the default user on Raspberry Pi OS and
+# has GPIO access. Adjust if your setup uses a different user.
+User=pi
+
+Restart=always
+RestartSec=60
+
+[Install]
+WantedBy=multi-user.target
